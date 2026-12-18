@@ -1,0 +1,726 @@
+attached pid 3416907 at 0x00007fd7ff31c19d
+=> 0x00007fd7ff31c19d: mov edx, eax
+target: native-linux-x86_64 (arch=x86-64, regs=18)
+backend: linux-ptrace (x86_64)
+sw_breakpoints: available (INT3)
+hw_breakpoints: available (DR0-DR3, 4 slots)
+single_step: available (PTRACE_SINGLESTEP)
+gp_regs: available (NT_PRSTATUS)
+xstate_regs: available (NT_X86_XSTATE, xcr0=0x00000000000002e7 size=2440)
+memory_read: available (process_vm_readv + PTRACE_PEEKTEXT)
+maps: available (/proc/<pid>/maps)
+multithread: available (PTRACE_O_TRACECLONE, all-stop)
+watchpoints: available (DR0-DR3 len 1/2/4/8)
+privileged_regs: unavailable (user-mode ptrace)
+disasm: available (native x86 16/32/64 decoder)
+amd_range_watch: available (CPUID 0x80000001:ECX[26] bpext via perf)
+00010000-00110000 rw-p 00000000 00:00 0 
+00110000-00290000 ---p 00000000 00:00 0 
+00290000-00291000 r--p 00000000 00:37 2085785                            /tmp/opencode/byond-nsis/bin/dd.exe
+00291000-00296000 r-xp 00000000 00:00 0 
+00296000-0029a000 r--p 00000000 00:00 0 
+0029a000-0029b000 rw-p 00000000 00:00 0 
+0029b000-0029d000 r--p 00000000 00:00 0 
+0029d000-00d80000 ---p 00000000 00:00 0 
+00d80000-00db0000 ---p 00000000 00:00 0 
+00db0000-00dd0000 rw-p 00000000 00:00 0 
+00dd0000-00dd2000 r--p 00000000 00:20 2898558                            /usr/share/wine/nls/l_intl.nls
+00dd2000-00de0000 ---p 00000000 00:00 0 
+00de0000-00de2000 ---p 00000000 00:00 0 
+00de2000-011e0000 rw-p 00000000 00:00 0 
+011e0000-011f8000 r--p 00000000 00:20 2897397                            /usr/lib/wine/x86_64-windows/apisetschema.dll
+011f8000-01200000 ---p 00000000 00:00 0 
+01200000-0121a000 rw-p 00000000 00:00 0 
+0121a000-01220000 ---p 00000000 00:00 0 
+01220000-01226000 rw-p 00000000 00:00 0 
+01226000-01230000 ---p 00000000 00:00 0 
+01230000-0130e000 r--p 00000000 00:20 2898559                            /usr/share/wine/nls/locale.nls
+0130e000-01310000 ---p 00000000 00:00 0 
+01310000-01321000 r--p 00000000 00:20 2898509                            /usr/share/wine/nls/c_1252.nls
+01321000-01330000 ---p 00000000 00:00 0 
+01330000-01341000 r--p 00000000 00:20 2898533                            /usr/share/wine/nls/c_437.nls
+01341000-01350000 ---p 00000000 00:00 0 
+01350000-013d0000 rw-p 00000000 00:00 0 
+013d0000-0170e000 r--p 00000000 00:20 2898565                            /usr/share/wine/nls/sortdefault.nls
+0170e000-01710000 ---p 00000000 00:00 0 
+01710000-0171f000 r--p 00000000 00:20 2898561                            /usr/share/wine/nls/normnfc.nls
+0171f000-01720000 ---p 00000000 00:00 0 
+01720000-01736000 rw-p 00000000 00:00 0 
+01736000-01740000 ---p 00000000 00:00 0 
+01740000-01751000 r--p 00000000 00:20 2898517                            /usr/share/wine/nls/c_20127.nls
+01751000-01760000 ---p 00000000 00:00 0 
+01760000-017c0000 rw-p 00000000 00:00 0 
+017c0000-01b60000 ---p 00000000 00:00 0 
+01b60000-01ca8000 r--p 00000000 00:01 10520                              /memfd:wine-mapping (deleted)
+01ca8000-01cb0000 ---p 00000000 00:00 0 
+01cb0000-01e30000 rw-p 00000000 00:00 0 
+01e30000-01e41000 r--p 00000000 00:20 2898490                            /usr/share/wine/nls/c_10000.nls
+01e41000-01e50000 ---p 00000000 00:00 0 
+01e50000-01e60000 rw-p 00000000 00:00 0 
+01e60000-01e70000 ---p 00000000 00:00 0 
+01e70000-01e76000 rw-p 00000000 00:00 0 
+01e76000-01e80000 ---p 00000000 00:00 0 
+01e80000-01e91000 rw-p 00000000 00:00 0 
+01e91000-01ea0000 ---p 00000000 00:00 0 
+01ea0000-01ea1000 rw-p 00000000 00:00 0 
+01ea1000-01eb0000 ---p 00000000 00:00 0 
+01eb0000-025ee000 r--p 00000000 00:37 2089460                            /tmp/opencode/wp5/drive_c/windows/resources/themes/aero/aero.msstyles
+025ee000-025f0000 ---p 00000000 00:00 0 
+025f0000-025f1000 rw-p 00000000 00:00 0 
+025f1000-02600000 ---p 00000000 00:00 0 
+02600000-02601000 rw-p 00000000 00:00 0 
+02601000-02610000 ---p 00000000 00:00 0 
+02610000-02612000 ---p 00000000 00:00 0 
+02612000-02a10000 rw-p 00000000 00:00 0 
+02a10000-02a12000 ---p 00000000 00:00 0 
+02a12000-02e10000 rw-p 00000000 00:00 0 
+02e10000-76b00000 ---p 00000000 00:00 0 
+76b00000-76b01000 r--p 00000000 00:20 2896887                            /usr/lib/wine/i386-windows/uxtheme.dll
+76b01000-76b17000 r-xp 00001000 00:20 2896887                            /usr/lib/wine/i386-windows/uxtheme.dll
+76b17000-76b18000 rw-p 00017000 00:20 2896887                            /usr/lib/wine/i386-windows/uxtheme.dll
+76b18000-76b33000 r--p 00018000 00:20 2896887                            /usr/lib/wine/i386-windows/uxtheme.dll
+76b33000-76b34000 rw-p 00000000 00:00 0 
+76b34000-76b39000 r--p 00033000 00:20 2896887                            /usr/lib/wine/i386-windows/uxtheme.dll
+76b39000-76baf000 rw-p 00000000 00:00 0 
+76baf000-76bb0000 r--p 00038000 00:20 2896887                            /usr/lib/wine/i386-windows/uxtheme.dll
+76bb0000-76bb1000 r--p 00000000 00:20 2896987                            /usr/lib/wine/i386-windows/winex11.drv
+76bb1000-76bb2000 r-xp 00001000 00:20 2896987                            /usr/lib/wine/i386-windows/winex11.drv
+76bb2000-76bb3000 rw-p 00002000 00:20 2896987                            /usr/lib/wine/i386-windows/winex11.drv
+76bb3000-76bb6000 r--p 00003000 00:20 2896987                            /usr/lib/wine/i386-windows/winex11.drv
+76bb6000-76bb7000 rw-p 00000000 00:00 0 
+76bb7000-76bba000 r--p 00006000 00:20 2896987                            /usr/lib/wine/i386-windows/winex11.drv
+76bba000-76bc2000 rw-p 00000000 00:00 0 
+76bc2000-76bc3000 r--p 00009000 00:20 2896987                            /usr/lib/wine/i386-windows/winex11.drv
+76bc3000-76bd0000 ---p 00000000 00:00 0 
+76bd0000-76bd1000 r--p 00000000 00:20 2896054                            /usr/lib/wine/i386-windows/concrt140.dll
+76bd1000-76be3000 r-xp 00001000 00:20 2896054                            /usr/lib/wine/i386-windows/concrt140.dll
+76be3000-76be5000 rw-p 00013000 00:20 2896054                            /usr/lib/wine/i386-windows/concrt140.dll
+76be5000-76bf2000 r--p 00015000 00:20 2896054                            /usr/lib/wine/i386-windows/concrt140.dll
+76bf2000-76bf3000 rw-p 00000000 00:00 0 
+76bf3000-76bfb000 r--p 00022000 00:20 2896054                            /usr/lib/wine/i386-windows/concrt140.dll
+76bfb000-76c55000 rw-p 00000000 00:00 0 
+76c55000-76c56000 r--p 0002a000 00:20 2896054                            /usr/lib/wine/i386-windows/concrt140.dll
+76c56000-76c60000 ---p 00000000 00:00 0 
+76c60000-76c61000 r--p 00000000 00:20 2896258                            /usr/lib/wine/i386-windows/imm32.dll
+76c61000-76c71000 r-xp 00001000 00:20 2896258                            /usr/lib/wine/i386-windows/imm32.dll
+76c71000-76c72000 rw-p 00011000 00:20 2896258                            /usr/lib/wine/i386-windows/imm32.dll
+76c72000-76c7b000 r--p 00012000 00:20 2896258                            /usr/lib/wine/i386-windows/imm32.dll
+76c7b000-76c7c000 rw-p 00000000 00:00 0 
+76c7c000-76c81000 r--p 0001b000 00:20 2896258                            /usr/lib/wine/i386-windows/imm32.dll
+76c81000-76ccd000 rw-p 00000000 00:00 0 
+76ccd000-76cce000 r--p 00020000 00:20 2896258                            /usr/lib/wine/i386-windows/imm32.dll
+76cce000-76cd0000 ---p 00000000 00:00 0 
+76cd0000-76cd1000 r--p 00000000 00:20 2896138                            /usr/lib/wine/i386-windows/dbghelp.dll
+76cd1000-76d35000 r-xp 00001000 00:20 2896138                            /usr/lib/wine/i386-windows/dbghelp.dll
+76d35000-76d36000 rw-p 00065000 00:20 2896138                            /usr/lib/wine/i386-windows/dbghelp.dll
+76d36000-76d53000 r--p 00066000 00:20 2896138                            /usr/lib/wine/i386-windows/dbghelp.dll
+76d53000-76d5a000 rw-p 00000000 00:00 0 
+76d5a000-76d63000 r--p 00083000 00:20 2896138                            /usr/lib/wine/i386-windows/dbghelp.dll
+76d63000-76ff9000 rw-p 00000000 00:00 0 
+76ff9000-76ffa000 r--p 0008c000 00:20 2896138                            /usr/lib/wine/i386-windows/dbghelp.dll
+76ffa000-77000000 ---p 00000000 00:00 0 
+77000000-77001000 r--p 00000000 00:20 2896725                            /usr/lib/wine/i386-windows/oleaut32.dll
+77001000-77065000 r-xp 00001000 00:20 2896725                            /usr/lib/wine/i386-windows/oleaut32.dll
+77065000-77067000 rw-p 00065000 00:20 2896725                            /usr/lib/wine/i386-windows/oleaut32.dll
+77067000-7709c000 r--p 00067000 00:20 2896725                            /usr/lib/wine/i386-windows/oleaut32.dll
+7709c000-770b9000 rw-p 00000000 00:00 0 
+770b9000-770ca000 r--p 0009c000 00:20 2896725                            /usr/lib/wine/i386-windows/oleaut32.dll
+770ca000-772e4000 rw-p 00000000 00:00 0 
+772e4000-772e5000 r--p 000ad000 00:20 2896725                            /usr/lib/wine/i386-windows/oleaut32.dll
+772e5000-772f0000 ---p 00000000 00:00 0 
+772f0000-772f1000 r--p 00000000 00:20 2896276                            /usr/lib/wine/i386-windows/jsproxy.dll
+772f1000-772f4000 r-xp 00001000 00:20 2896276                            /usr/lib/wine/i386-windows/jsproxy.dll
+772f4000-772f5000 rw-p 00004000 00:20 2896276                            /usr/lib/wine/i386-windows/jsproxy.dll
+772f5000-77304000 r--p 00005000 00:20 2896276                            /usr/lib/wine/i386-windows/jsproxy.dll
+77304000-77305000 rw-p 00000000 00:00 0 
+77305000-7730a000 r--p 00014000 00:20 2896276                            /usr/lib/wine/i386-windows/jsproxy.dll
+7730a000-7733d000 rw-p 00000000 00:00 0 
+7733d000-7733e000 r--p 00019000 00:20 2896276                            /usr/lib/wine/i386-windows/jsproxy.dll
+7733e000-77340000 ---p 00000000 00:00 0 
+77340000-77341000 r--p 00000000 00:20 2896993                            /usr/lib/wine/i386-windows/winhttp.dll
+77341000-77369000 r-xp 00001000 00:20 2896993                            /usr/lib/wine/i386-windows/winhttp.dll
+77369000-7736a000 rw-p 00029000 00:20 2896993                            /usr/lib/wine/i386-windows/winhttp.dll
+7736a000-77384000 r--p 0002a000 00:20 2896993                            /usr/lib/wine/i386-windows/winhttp.dll
+77384000-77385000 rw-p 00000000 00:00 0 
+77385000-7738d000 r--p 00044000 00:20 2896993                            /usr/lib/wine/i386-windows/winhttp.dll
+7738d000-7747e000 rw-p 00000000 00:00 0 
+7747e000-7747f000 r--p 0004c000 00:20 2896993                            /usr/lib/wine/i386-windows/winhttp.dll
+7747f000-77480000 ---p 00000000 00:00 0 
+77480000-77481000 r--p 00000000 00:20 2896651                            /usr/lib/wine/i386-windows/msvcp140.dll
+77481000-774fa000 r-xp 00001000 00:20 2896651                            /usr/lib/wine/i386-windows/msvcp140.dll
+774fa000-774ff000 rw-p 0007a000 00:20 2896651                            /usr/lib/wine/i386-windows/msvcp140.dll
+774ff000-7753a000 r--p 0007f000 00:20 2896651                            /usr/lib/wine/i386-windows/msvcp140.dll
+7753a000-7753b000 rw-p 00000000 00:00 0 
+7753b000-77564000 r--p 000ba000 00:20 2896651                            /usr/lib/wine/i386-windows/msvcp140.dll
+77564000-77789000 rw-p 00000000 00:00 0 
+77789000-7778a000 r--p 000e3000 00:20 2896651                            /usr/lib/wine/i386-windows/msvcp140.dll
+7778a000-77790000 ---p 00000000 00:00 0 
+77790000-77791000 r--p 00000000 00:20 2896817                            /usr/lib/wine/i386-windows/shcore.dll
+77791000-7779d000 r-xp 00001000 00:20 2896817                            /usr/lib/wine/i386-windows/shcore.dll
+7779d000-7779e000 rw-p 0000d000 00:20 2896817                            /usr/lib/wine/i386-windows/shcore.dll
+7779e000-777a7000 r--p 0000e000 00:20 2896817                            /usr/lib/wine/i386-windows/shcore.dll
+777a7000-777a8000 rw-p 00000000 00:00 0 
+777a8000-777ab000 r--p 00017000 00:20 2896817                            /usr/lib/wine/i386-windows/shcore.dll
+777ab000-777df000 rw-p 00000000 00:00 0 
+777df000-777e0000 r--p 0001a000 00:20 2896817                            /usr/lib/wine/i386-windows/shcore.dll
+777e0000-777e1000 r--p 00000000 00:20 2896823                            /usr/lib/wine/i386-windows/shlwapi.dll
+777e1000-77800000 r-xp 00001000 00:20 2896823                            /usr/lib/wine/i386-windows/shlwapi.dll
+77800000-77801000 rw-p 00020000 00:20 2896823                            /usr/lib/wine/i386-windows/shlwapi.dll
+77801000-7781e000 r--p 00021000 00:20 2896823                            /usr/lib/wine/i386-windows/shlwapi.dll
+7781e000-7781f000 rw-p 00000000 00:00 0 
+7781f000-77830000 r--p 0003e000 00:20 2896823                            /usr/lib/wine/i386-windows/shlwapi.dll
+77830000-778d5000 rw-p 00000000 00:00 0 
+778d5000-778d6000 r--p 0004f000 00:20 2896823                            /usr/lib/wine/i386-windows/shlwapi.dll
+778d6000-778e0000 ---p 00000000 00:00 0 
+778e0000-778e1000 r--p 00000000 00:20 2896821                            /usr/lib/wine/i386-windows/shell32.dll
+778e1000-77978000 r-xp 00001000 00:20 2896821                            /usr/lib/wine/i386-windows/shell32.dll
+77978000-77979000 rw-p 00098000 00:20 2896821                            /usr/lib/wine/i386-windows/shell32.dll
+77979000-779c3000 r--p 00099000 00:20 2896821                            /usr/lib/wine/i386-windows/shell32.dll
+779c3000-779c4000 rw-p 00000000 00:00 0 
+779c4000-78240000 r--p 000e3000 00:20 2896821                            /usr/lib/wine/i386-windows/shell32.dll
+78240000-785f4000 rw-p 00000000 00:00 0 
+785f4000-785f5000 r--p 0095f000 00:20 2896821                            /usr/lib/wine/i386-windows/shell32.dll
+785f5000-78600000 ---p 00000000 00:00 0 
+78600000-78601000 r--p 00000000 00:20 2896048                            /usr/lib/wine/i386-windows/coml2.dll
+78601000-78605000 r-xp 00001000 00:20 2896048                            /usr/lib/wine/i386-windows/coml2.dll
+78605000-78606000 rw-p 00005000 00:20 2896048                            /usr/lib/wine/i386-windows/coml2.dll
+78606000-78615000 r--p 00006000 00:20 2896048                            /usr/lib/wine/i386-windows/coml2.dll
+78615000-78616000 rw-p 00000000 00:00 0 
+78616000-78619000 r--p 00015000 00:20 2896048                            /usr/lib/wine/i386-windows/coml2.dll
+78619000-78650000 rw-p 00000000 00:00 0 
+78650000-78651000 r--p 00018000 00:20 2896048                            /usr/lib/wine/i386-windows/coml2.dll
+78651000-78660000 ---p 00000000 00:00 0 
+78660000-78661000 r--p 00000000 00:20 2896061                            /usr/lib/wine/i386-windows/cryptbase.dll
+78661000-78663000 r-xp 00001000 00:20 2896061                            /usr/lib/wine/i386-windows/cryptbase.dll
+78663000-78664000 rw-p 00003000 00:20 2896061                            /usr/lib/wine/i386-windows/cryptbase.dll
+78664000-78667000 r--p 00004000 00:20 2896061                            /usr/lib/wine/i386-windows/cryptbase.dll
+78667000-78669000 rw-p 00000000 00:00 0 
+78669000-7866c000 r--p 00007000 00:20 2896061                            /usr/lib/wine/i386-windows/cryptbase.dll
+7866c000-78682000 rw-p 00000000 00:00 0 
+78682000-78683000 r--p 0000a000 00:20 2896061                            /usr/lib/wine/i386-windows/cryptbase.dll
+78683000-78690000 ---p 00000000 00:00 0 
+78690000-78691000 r--p 00000000 00:20 2896780                            /usr/lib/wine/i386-windows/rpcrt4.dll
+78691000-786e5000 r-xp 00001000 00:20 2896780                            /usr/lib/wine/i386-windows/rpcrt4.dll
+786e5000-786e6000 rw-p 00055000 00:20 2896780                            /usr/lib/wine/i386-windows/rpcrt4.dll
+786e6000-78712000 r--p 00056000 00:20 2896780                            /usr/lib/wine/i386-windows/rpcrt4.dll
+78712000-78713000 rw-p 00000000 00:00 0 
+78713000-78721000 r--p 00082000 00:20 2896780                            /usr/lib/wine/i386-windows/rpcrt4.dll
+78721000-788df000 rw-p 00000000 00:00 0 
+788df000-788e0000 r--p 00090000 00:20 2896780                            /usr/lib/wine/i386-windows/rpcrt4.dll
+788e0000-788e1000 r--p 00000000 00:20 2896043                            /usr/lib/wine/i386-windows/combase.dll
+788e1000-7890d000 r-xp 00001000 00:20 2896043                            /usr/lib/wine/i386-windows/combase.dll
+7890d000-7890e000 rw-p 0002d000 00:20 2896043                            /usr/lib/wine/i386-windows/combase.dll
+7890e000-7892d000 r--p 0002e000 00:20 2896043                            /usr/lib/wine/i386-windows/combase.dll
+7892d000-7892e000 rw-p 00000000 00:00 0 
+7892e000-78936000 r--p 0004d000 00:20 2896043                            /usr/lib/wine/i386-windows/combase.dll
+78936000-78a48000 rw-p 00000000 00:00 0 
+78a48000-78a49000 r--p 00055000 00:20 2896043                            /usr/lib/wine/i386-windows/combase.dll
+78a49000-78a50000 ---p 00000000 00:00 0 
+78a50000-78a51000 r--p 00000000 00:20 2896723                            /usr/lib/wine/i386-windows/ole32.dll
+78a51000-78aae000 r-xp 00001000 00:20 2896723                            /usr/lib/wine/i386-windows/ole32.dll
+78aae000-78ab0000 rw-p 0005e000 00:20 2896723                            /usr/lib/wine/i386-windows/ole32.dll
+78ab0000-78ae3000 r--p 00060000 00:20 2896723                            /usr/lib/wine/i386-windows/ole32.dll
+78ae3000-78ae4000 rw-p 00000000 00:00 0 
+78ae4000-78b17000 r--p 00093000 00:20 2896723                            /usr/lib/wine/i386-windows/ole32.dll
+78b17000-78d9f000 rw-p 00000000 00:00 0 
+78d9f000-78da0000 r--p 000c6000 00:20 2896723                            /usr/lib/wine/i386-windows/ole32.dll
+78da0000-78da1000 r--p 00000000 00:20 2896598                            /usr/lib/wine/i386-windows/msacm32.dll
+78da1000-78db1000 r-xp 00001000 00:20 2896598                            /usr/lib/wine/i386-windows/msacm32.dll
+78db1000-78db2000 rw-p 00011000 00:20 2896598                            /usr/lib/wine/i386-windows/msacm32.dll
+78db2000-78db9000 r--p 00012000 00:20 2896598                            /usr/lib/wine/i386-windows/msacm32.dll
+78db9000-78dba000 rw-p 00000000 00:00 0 
+78dba000-78dc3000 r--p 00019000 00:20 2896598                            /usr/lib/wine/i386-windows/msacm32.dll
+78dc3000-78e0a000 rw-p 00000000 00:00 0 
+78e0a000-78e0b000 r--p 00022000 00:20 2896598                            /usr/lib/wine/i386-windows/msacm32.dll
+78e0b000-78e10000 ---p 00000000 00:00 0 
+78e10000-78e11000 r--p 00000000 00:20 2896996                            /usr/lib/wine/i386-windows/winmm.dll
+78e11000-78e35000 r-xp 00001000 00:20 2896996                            /usr/lib/wine/i386-windows/winmm.dll
+78e35000-78e36000 rw-p 00025000 00:20 2896996                            /usr/lib/wine/i386-windows/winmm.dll
+78e36000-78e46000 r--p 00026000 00:20 2896996                            /usr/lib/wine/i386-windows/winmm.dll
+78e46000-78e51000 rw-p 00000000 00:00 0 
+78e51000-78ed6000 r--p 00036000 00:20 2896996                            /usr/lib/wine/i386-windows/winmm.dll
+78ed6000-78f88000 rw-p 00000000 00:00 0 
+78f88000-78f89000 r--p 000bb000 00:20 2896996                            /usr/lib/wine/i386-windows/winmm.dll
+78f89000-78f90000 ---p 00000000 00:00 0 
+78f90000-78f91000 r--p 00000000 00:20 2897037                            /usr/lib/wine/i386-windows/ws2_32.dll
+78f91000-78fa7000 r-xp 00001000 00:20 2897037                            /usr/lib/wine/i386-windows/ws2_32.dll
+78fa7000-78fa8000 rw-p 00017000 00:20 2897037                            /usr/lib/wine/i386-windows/ws2_32.dll
+78fa8000-78fb3000 r--p 00018000 00:20 2897037                            /usr/lib/wine/i386-windows/ws2_32.dll
+78fb3000-78fb4000 rw-p 00000000 00:00 0 
+78fb4000-78fbc000 r--p 00023000 00:20 2897037                            /usr/lib/wine/i386-windows/ws2_32.dll
+78fbc000-7902a000 rw-p 00000000 00:00 0 
+7902a000-7902b000 r--p 0002b000 00:20 2897037                            /usr/lib/wine/i386-windows/ws2_32.dll
+7902b000-79030000 ---p 00000000 00:00 0 
+79030000-79031000 r--p 00000000 00:20 2896705                            /usr/lib/wine/i386-windows/nsi.dll
+79031000-79034000 r-xp 00001000 00:20 2896705                            /usr/lib/wine/i386-windows/nsi.dll
+79034000-79035000 rw-p 00004000 00:20 2896705                            /usr/lib/wine/i386-windows/nsi.dll
+79035000-79038000 r--p 00005000 00:20 2896705                            /usr/lib/wine/i386-windows/nsi.dll
+79038000-79039000 rw-p 00000000 00:00 0 
+79039000-7903c000 r--p 00008000 00:20 2896705                            /usr/lib/wine/i386-windows/nsi.dll
+7903c000-79051000 rw-p 00000000 00:00 0 
+79051000-79052000 r--p 0000b000 00:20 2896705                            /usr/lib/wine/i386-windows/nsi.dll
+79052000-79060000 ---p 00000000 00:00 0 
+79060000-79061000 r--p 00000000 00:20 2896168                            /usr/lib/wine/i386-windows/dnsapi.dll
+79061000-7906d000 r-xp 00001000 00:20 2896168                            /usr/lib/wine/i386-windows/dnsapi.dll
+7906d000-7906e000 rw-p 0000d000 00:20 2896168                            /usr/lib/wine/i386-windows/dnsapi.dll
+7906e000-79075000 r--p 0000e000 00:20 2896168                            /usr/lib/wine/i386-windows/dnsapi.dll
+79075000-79076000 rw-p 00000000 00:00 0 
+79076000-7907b000 r--p 00015000 00:20 2896168                            /usr/lib/wine/i386-windows/dnsapi.dll
+7907b000-790ba000 rw-p 00000000 00:00 0 
+790ba000-790bb000 r--p 0001a000 00:20 2896168                            /usr/lib/wine/i386-windows/dnsapi.dll
+790bb000-790c0000 ---p 00000000 00:00 0 
+790c0000-790c1000 r--p 00000000 00:20 2896267                            /usr/lib/wine/i386-windows/iphlpapi.dll
+790c1000-790d3000 r-xp 00001000 00:20 2896267                            /usr/lib/wine/i386-windows/iphlpapi.dll
+790d3000-790d4000 rw-p 00013000 00:20 2896267                            /usr/lib/wine/i386-windows/iphlpapi.dll
+790d4000-790e7000 r--p 00014000 00:20 2896267                            /usr/lib/wine/i386-windows/iphlpapi.dll
+790e7000-790e8000 rw-p 00000000 00:00 0 
+790e8000-790ed000 r--p 00027000 00:20 2896267                            /usr/lib/wine/i386-windows/iphlpapi.dll
+790ed000-79150000 rw-p 00000000 00:00 0 
+79150000-79151000 r--p 0002c000 00:20 2896267                            /usr/lib/wine/i386-windows/iphlpapi.dll
+79151000-79160000 ---p 00000000 00:00 0 
+79160000-79161000 r--p 00000000 00:20 2897042                            /usr/lib/wine/i386-windows/wsock32.dll
+79161000-79165000 r-xp 00001000 00:20 2897042                            /usr/lib/wine/i386-windows/wsock32.dll
+79165000-79166000 rw-p 00005000 00:20 2897042                            /usr/lib/wine/i386-windows/wsock32.dll
+79166000-7916a000 r--p 00006000 00:20 2897042                            /usr/lib/wine/i386-windows/wsock32.dll
+7916a000-7916b000 rw-p 00000000 00:00 0 
+7916b000-79170000 r--p 0000a000 00:20 2897042                            /usr/lib/wine/i386-windows/wsock32.dll
+79170000-79189000 rw-p 00000000 00:00 0 
+79189000-7918a000 r--p 0000f000 00:20 2897042                            /usr/lib/wine/i386-windows/wsock32.dll
+7918a000-79190000 ---p 00000000 00:00 0 
+79190000-79191000 r--p 00000000 00:20 2896896                            /usr/lib/wine/i386-windows/vcruntime140.dll
+79191000-79193000 r-xp 00001000 00:20 2896896                            /usr/lib/wine/i386-windows/vcruntime140.dll
+79193000-79194000 rw-p 00003000 00:20 2896896                            /usr/lib/wine/i386-windows/vcruntime140.dll
+79194000-79197000 r--p 00004000 00:20 2896896                            /usr/lib/wine/i386-windows/vcruntime140.dll
+79197000-79198000 rw-p 00000000 00:00 0 
+79198000-7919b000 r--p 00007000 00:20 2896896                            /usr/lib/wine/i386-windows/vcruntime140.dll
+7919b000-791a7000 rw-p 00000000 00:00 0 
+791a7000-791a8000 r--p 0000a000 00:20 2896896                            /usr/lib/wine/i386-windows/vcruntime140.dll
+791a8000-791b0000 ---p 00000000 00:00 0 
+791b0000-791b1000 r--p 00000000 00:20 2896928                            /usr/lib/wine/i386-windows/win32u.dll
+791b1000-791c4000 r-xp 00001000 00:20 2896928                            /usr/lib/wine/i386-windows/win32u.dll
+791c4000-791c5000 rw-p 00014000 00:20 2896928                            /usr/lib/wine/i386-windows/win32u.dll
+791c5000-791db000 r--p 00015000 00:20 2896928                            /usr/lib/wine/i386-windows/win32u.dll
+791db000-791dc000 rw-p 00000000 00:00 0 
+791dc000-791ed000 r--p 0002b000 00:20 2896928                            /usr/lib/wine/i386-windows/win32u.dll
+791ed000-791f6000 rw-p 00000000 00:00 0 
+791f6000-791f7000 r--p 0003c000 00:20 2896928                            /usr/lib/wine/i386-windows/win32u.dll
+791f7000-79200000 ---p 00000000 00:00 0 
+79200000-79201000 r--p 00000000 00:20 2896221                            /usr/lib/wine/i386-windows/gdi32.dll
+79201000-79254000 r-xp 00001000 00:20 2896221                            /usr/lib/wine/i386-windows/gdi32.dll
+79254000-79255000 rw-p 00054000 00:20 2896221                            /usr/lib/wine/i386-windows/gdi32.dll
+79255000-7927d000 r--p 00055000 00:20 2896221                            /usr/lib/wine/i386-windows/gdi32.dll
+7927d000-7927e000 rw-p 00000000 00:00 0 
+7927e000-7928e000 r--p 0007d000 00:20 2896221                            /usr/lib/wine/i386-windows/gdi32.dll
+7928e000-79439000 rw-p 00000000 00:00 0 
+79439000-7943a000 r--p 0008d000 00:20 2896221                            /usr/lib/wine/i386-windows/gdi32.dll
+7943a000-79440000 ---p 00000000 00:00 0 
+79440000-79441000 r--p 00000000 00:20 2896871                            /usr/lib/wine/i386-windows/ucrtbase.dll
+79441000-794d8000 r-xp 00001000 00:20 2896871                            /usr/lib/wine/i386-windows/ucrtbase.dll
+794d8000-794da000 rw-p 00098000 00:20 2896871                            /usr/lib/wine/i386-windows/ucrtbase.dll
+794da000-79515000 r--p 0009a000 00:20 2896871                            /usr/lib/wine/i386-windows/ucrtbase.dll
+79515000-79517000 rw-p 00000000 00:00 0 
+79517000-7952f000 r--p 000d5000 00:20 2896871                            /usr/lib/wine/i386-windows/ucrtbase.dll
+7952f000-797a1000 rw-p 00000000 00:00 0 
+797a1000-797a2000 r--p 000ed000 00:20 2896871                            /usr/lib/wine/i386-windows/ucrtbase.dll
+797a2000-797b0000 ---p 00000000 00:00 0 
+797b0000-797b1000 r--p 00000000 00:20 2896806                            /usr/lib/wine/i386-windows/sechost.dll
+797b1000-797c0000 r-xp 00001000 00:20 2896806                            /usr/lib/wine/i386-windows/sechost.dll
+797c0000-797c1000 rw-p 00010000 00:20 2896806                            /usr/lib/wine/i386-windows/sechost.dll
+797c1000-797cc000 r--p 00011000 00:20 2896806                            /usr/lib/wine/i386-windows/sechost.dll
+797cc000-797cd000 rw-p 00000000 00:00 0 
+797cd000-797d1000 r--p 0001c000 00:20 2896806                            /usr/lib/wine/i386-windows/sechost.dll
+797d1000-79825000 rw-p 00000000 00:00 0 
+79825000-79826000 r--p 00020000 00:20 2896806                            /usr/lib/wine/i386-windows/sechost.dll
+79826000-79830000 ---p 00000000 00:00 0 
+79830000-79831000 r--p 00000000 00:20 2896670                            /usr/lib/wine/i386-windows/msvcrt.dll
+79831000-798ad000 r-xp 00001000 00:20 2896670                            /usr/lib/wine/i386-windows/msvcrt.dll
+798ad000-798af000 rw-p 0007d000 00:20 2896670                            /usr/lib/wine/i386-windows/msvcrt.dll
+798af000-798d9000 r--p 0007f000 00:20 2896670                            /usr/lib/wine/i386-windows/msvcrt.dll
+798d9000-798db000 rw-p 00000000 00:00 0 
+798db000-798eb000 r--p 000a9000 00:20 2896670                            /usr/lib/wine/i386-windows/msvcrt.dll
+798eb000-79b0b000 rw-p 00000000 00:00 0 
+79b0b000-79b0c000 r--p 000b9000 00:20 2896670                            /usr/lib/wine/i386-windows/msvcrt.dll
+79b0c000-79b10000 ---p 00000000 00:00 0 
+79b10000-79b11000 r--p 00000000 00:20 2895997                            /usr/lib/wine/i386-windows/advapi32.dll
+79b11000-79b36000 r-xp 00001000 00:20 2895997                            /usr/lib/wine/i386-windows/advapi32.dll
+79b36000-79b37000 rw-p 00026000 00:20 2895997                            /usr/lib/wine/i386-windows/advapi32.dll
+79b37000-79b4a000 r--p 00027000 00:20 2895997                            /usr/lib/wine/i386-windows/advapi32.dll
+79b4a000-79b4b000 rw-p 00000000 00:00 0 
+79b4b000-79b56000 r--p 0003a000 00:20 2895997                            /usr/lib/wine/i386-windows/advapi32.dll
+79b56000-79c18000 rw-p 00000000 00:00 0 
+79c18000-79c19000 r--p 00045000 00:20 2895997                            /usr/lib/wine/i386-windows/advapi32.dll
+79c19000-79c20000 ---p 00000000 00:00 0 
+79c20000-79c21000 r--p 00000000 00:20 2896883                            /usr/lib/wine/i386-windows/user32.dll
+79c21000-79cc3000 r-xp 00001000 00:20 2896883                            /usr/lib/wine/i386-windows/user32.dll
+79cc3000-79cc4000 rw-p 000a3000 00:20 2896883                            /usr/lib/wine/i386-windows/user32.dll
+79cc4000-79d03000 r--p 000a4000 00:20 2896883                            /usr/lib/wine/i386-windows/user32.dll
+79d03000-79d04000 rw-p 00000000 00:00 0 
+79d04000-79dff000 r--p 000e3000 00:20 2896883                            /usr/lib/wine/i386-windows/user32.dll
+79dff000-7a157000 rw-p 00000000 00:00 0 
+7a157000-7a158000 r--p 001de000 00:20 2896883                            /usr/lib/wine/i386-windows/user32.dll
+7a158000-7a160000 ---p 00000000 00:00 0 
+7a160000-7a161000 r--p 00000000 00:37 2085784                            /tmp/opencode/byond-nsis/bin/byondext.dll
+7a161000-7a1c0000 r-xp 00000000 00:00 0 
+7a1c0000-7a340000 r--p 00000000 00:00 0 
+7a340000-7a341000 rw-p 00000000 00:00 0 
+7a341000-7a346000 r--p 00000000 00:00 0 
+7a346000-7a350000 ---p 00000000 00:00 0 
+7a350000-7a351000 r--p 00000000 00:37 2085782                            /tmp/opencode/byond-nsis/bin/byondcore.dll
+7a351000-7a6f7000 r-xp 00000000 00:00 0 
+7a6f7000-7a75e000 r--p 00000000 00:00 0 
+7a75e000-7a787000 rw-p 00000000 00:00 0 
+7a787000-7a7b5000 r--p 00000000 00:00 0 
+7a7b5000-7a7c0000 ---p 00000000 00:00 0 
+7a7c0000-7a7c1000 r--p 00000000 00:20 2896279                            /usr/lib/wine/i386-windows/kernelbase.dll
+7a7c1000-7a84f000 r-xp 00001000 00:20 2896279                            /usr/lib/wine/i386-windows/kernelbase.dll
+7a84f000-7a851000 rw-p 0008f000 00:20 2896279                            /usr/lib/wine/i386-windows/kernelbase.dll
+7a851000-7a889000 r--p 00091000 00:20 2896279                            /usr/lib/wine/i386-windows/kernelbase.dll
+7a889000-7a88c000 rw-p 00000000 00:00 0 
+7a88c000-7aa90000 r--p 000c9000 00:20 2896279                            /usr/lib/wine/i386-windows/kernelbase.dll
+7aa90000-7ad66000 rw-p 00000000 00:00 0 
+7ad66000-7ad67000 r--p 002cd000 00:20 2896279                            /usr/lib/wine/i386-windows/kernelbase.dll
+7ad67000-7ad70000 ---p 00000000 00:00 0 
+7ad70000-7ad71000 r--p 00000000 00:20 2896278                            /usr/lib/wine/i386-windows/kernel32.dll
+7ad71000-7ada1000 r-xp 00001000 00:20 2896278                            /usr/lib/wine/i386-windows/kernel32.dll
+7ada1000-7ada2000 rw-p 00031000 00:20 2896278                            /usr/lib/wine/i386-windows/kernel32.dll
+7ada2000-7adb8000 r--p 00032000 00:20 2896278                            /usr/lib/wine/i386-windows/kernel32.dll
+7adb8000-7adb9000 rw-p 00000000 00:00 0 
+7adb9000-7add6000 r--p 00048000 00:20 2896278                            /usr/lib/wine/i386-windows/kernel32.dll
+7add6000-7aeee000 rw-p 00000000 00:00 0 
+7aeee000-7aeef000 r--p 00065000 00:20 2896278                            /usr/lib/wine/i386-windows/kernel32.dll
+7aeef000-7aef0000 ---p 00000000 00:00 0 
+7aef0000-7aef1000 r--p 00000000 00:20 2898337                            /usr/lib/wine/x86_64-windows/wow64cpu.dll
+7aef1000-7aef2000 r-xp 00001000 00:20 2898337                            /usr/lib/wine/x86_64-windows/wow64cpu.dll
+7aef2000-7aef3000 rw-p 00002000 00:20 2898337                            /usr/lib/wine/x86_64-windows/wow64cpu.dll
+7aef3000-7aef7000 r--p 00003000 00:20 2898337                            /usr/lib/wine/x86_64-windows/wow64cpu.dll
+7aef7000-7aef8000 rw-p 00000000 00:00 0 
+7aef8000-7aef9000 r-xp 00000000 00:00 0 
+7aef9000-7aefc000 r--p 00007000 00:20 2898337                            /usr/lib/wine/x86_64-windows/wow64cpu.dll
+7aefc000-7af09000 rw-p 00000000 00:00 0 
+7af09000-7af0a000 r--p 0000a000 00:20 2898337                            /usr/lib/wine/x86_64-windows/wow64cpu.dll
+7af0a000-7af10000 ---p 00000000 00:00 0 
+7af10000-7af11000 r--p 00000000 00:20 2896707                            /usr/lib/wine/i386-windows/ntdll.dll
+7af11000-7af91000 r-xp 00001000 00:20 2896707                            /usr/lib/wine/i386-windows/ntdll.dll
+7af91000-7af92000 rw-p 00081000 00:20 2896707                            /usr/lib/wine/i386-windows/ntdll.dll
+7af92000-7afc6000 r--p 00082000 00:20 2896707                            /usr/lib/wine/i386-windows/ntdll.dll
+7afc6000-7afc9000 rw-p 00000000 00:00 0 
+7afc9000-7afdb000 r--p 000b6000 00:20 2896707                            /usr/lib/wine/i386-windows/ntdll.dll
+7afdb000-7b27f000 rw-p 00000000 00:00 0 
+7b27f000-7b280000 r--p 000c8000 00:20 2896707                            /usr/lib/wine/i386-windows/ntdll.dll
+7b280000-7ffe0000 ---p 00000000 00:00 0 
+7ffe0000-7ffe1000 r--s 00000000 00:01 10519                              /memfd:wine-mapping (deleted)
+7ffe1000-7ffe2000 rw-p 00000000 00:00 0 
+7ffe2000-7ffff000 ---p 00000000 00:00 0 
+7ffff000-80000000 r-xp 00000000 00:00 0 
+80000000-100000000 ---p 00000000 00:00 0 
+100000000-100002000 ---p 00000000 00:00 0 
+100002000-100210000 rw-p 00000000 00:00 0 
+100210000-100212000 ---p 00000000 00:00 0 
+100212000-100420000 rw-p 00000000 00:00 0 
+100420000-100422000 ---p 00000000 00:00 0 
+100422000-100520000 rw-p 00000000 00:00 0 
+100520000-200000000 ---p 00000000 00:00 0 
+555562846000-555562cc2000 rw-p 00000000 00:00 0                          [heap]
+6fa445d40000-6fa445d41000 r--p 00000000 00:20 2898338                    /usr/lib/wine/x86_64-windows/wow64win.dll
+6fa445d41000-6fa445d56000 r-xp 00001000 00:20 2898338                    /usr/lib/wine/x86_64-windows/wow64win.dll
+6fa445d56000-6fa445d57000 rw-p 00016000 00:20 2898338                    /usr/lib/wine/x86_64-windows/wow64win.dll
+6fa445d57000-6fa445d74000 r--p 00017000 00:20 2898338                    /usr/lib/wine/x86_64-windows/wow64win.dll
+6fa445d74000-6fa445ea2000 rw-p 00000000 00:00 0 
+6fa445ea2000-6fa445ea3000 r--p 00034000 00:20 2898338                    /usr/lib/wine/x86_64-windows/wow64win.dll
+6fa445eb0000-6fa445eb1000 r--p 00000000 00:20 2898336                    /usr/lib/wine/x86_64-windows/wow64.dll
+6fa445eb1000-6fa445ec9000 r-xp 00001000 00:20 2898336                    /usr/lib/wine/x86_64-windows/wow64.dll
+6fa445ec9000-6fa445eca000 rw-p 00019000 00:20 2898336                    /usr/lib/wine/x86_64-windows/wow64.dll
+6fa445eca000-6fa445ed2000 r--p 0001a000 00:20 2898336                    /usr/lib/wine/x86_64-windows/wow64.dll
+6fa445ed2000-6fa445ed3000 rw-p 00000000 00:00 0 
+6fa445ed3000-6fa445ed8000 r--p 00022000 00:20 2898336                    /usr/lib/wine/x86_64-windows/wow64.dll
+6fa445ed8000-6fa446008000 rw-p 00000000 00:00 0 
+6fa446008000-6fa446009000 r--p 00027000 00:20 2898336                    /usr/lib/wine/x86_64-windows/wow64.dll
+6fa448770000-6fa448771000 r--p 00000000 00:20 2898241                    /usr/lib/wine/x86_64-windows/win32u.dll
+6fa448771000-6fa448788000 r-xp 00001000 00:20 2898241                    /usr/lib/wine/x86_64-windows/win32u.dll
+6fa448788000-6fa448789000 rw-p 00018000 00:20 2898241                    /usr/lib/wine/x86_64-windows/win32u.dll
+6fa448789000-6fa44879a000 r--p 00019000 00:20 2898241                    /usr/lib/wine/x86_64-windows/win32u.dll
+6fa44879a000-6fa44879b000 rw-p 00000000 00:00 0 
+6fa44879b000-6fa4487ab000 r--p 0002a000 00:20 2898241                    /usr/lib/wine/x86_64-windows/win32u.dll
+6fa4487ab000-6fa4487be000 rw-p 00000000 00:00 0 
+6fa4487be000-6fa4487bf000 r--p 0003a000 00:20 2898241                    /usr/lib/wine/x86_64-windows/win32u.dll
+6fa44ad20000-6fa44ad21000 r--p 00000000 00:20 2898050                    /usr/lib/wine/x86_64-windows/ntdll.dll
+6fa44ad21000-6fa44ada3000 r-xp 00001000 00:20 2898050                    /usr/lib/wine/x86_64-windows/ntdll.dll
+6fa44ada3000-6fa44ada4000 rw-p 00083000 00:20 2898050                    /usr/lib/wine/x86_64-windows/ntdll.dll
+6fa44ada4000-6fa44adce000 r--p 00084000 00:20 2898050                    /usr/lib/wine/x86_64-windows/ntdll.dll
+6fa44adce000-6fa44add2000 rw-p 00000000 00:00 0 
+6fa44add2000-6fa44ade0000 r--p 000ae000 00:20 2898050                    /usr/lib/wine/x86_64-windows/ntdll.dll
+6fa44ade0000-6fa44b168000 rw-p 00000000 00:00 0 
+6fa44b168000-6fa44b169000 r--p 000bc000 00:20 2898050                    /usr/lib/wine/x86_64-windows/ntdll.dll
+7fd7f4000000-7fd7f4023000 rw-p 00000000 00:00 0 
+7fd7f4023000-7fd7f8000000 ---p 00000000 00:00 0 
+7fd7f9bef000-7fd7faa00000 rw-p 00000000 00:00 0 
+7fd7faa00000-7fd7faa9a000 r--p 00000000 00:20 4255                       /usr/lib/libstdc++.so.6.0.36
+7fd7faa9a000-7fd7fac1d000 r-xp 0009a000 00:20 4255                       /usr/lib/libstdc++.so.6.0.36
+7fd7fac1d000-7fd7facbd000 r--p 0021d000 00:20 4255                       /usr/lib/libstdc++.so.6.0.36
+7fd7facbd000-7fd7facce000 r--p 002bc000 00:20 4255                       /usr/lib/libstdc++.so.6.0.36
+7fd7facce000-7fd7faccf000 rw-p 002cd000 00:20 4255                       /usr/lib/libstdc++.so.6.0.36
+7fd7faccf000-7fd7facd3000 rw-p 00000000 00:00 0 
+7fd7fae00000-7fd7fcd94000 r--p 00000000 00:20 24754                      /usr/lib/libicudata.so.78.3
+7fd7fcd94000-7fd7fcd95000 r--p 01f93000 00:20 24754                      /usr/lib/libicudata.so.78.3
+7fd7fce00000-7fd7fce48000 r--p 00000000 00:20 24769                      /usr/lib/libicuuc.so.78.3
+7fd7fce48000-7fd7fcf65000 r-xp 00048000 00:20 24769                      /usr/lib/libicuuc.so.78.3
+7fd7fcf65000-7fd7fcff8000 r--p 00165000 00:20 24769                      /usr/lib/libicuuc.so.78.3
+7fd7fcff8000-7fd7fd00b000 r--p 001f8000 00:20 24769                      /usr/lib/libicuuc.so.78.3
+7fd7fd00b000-7fd7fd00c000 rw-p 0020b000 00:20 24769                      /usr/lib/libicuuc.so.78.3
+7fd7fd00c000-7fd7fd00e000 rw-p 00000000 00:00 0 
+7fd7fd07e000-7fd7fd08e000 rw-p 00000000 00:00 0 
+7fd7fd08e000-7fd7fd0b2000 r--p 00000000 00:20 2898475                    /usr/share/wine/fonts/tahoma.ttf
+7fd7fd0b2000-7fd7fd0b4000 r--p 00000000 00:20 22210                      /usr/lib/libXfixes.so.3.1.0
+7fd7fd0b4000-7fd7fd0b7000 r-xp 00002000 00:20 22210                      /usr/lib/libXfixes.so.3.1.0
+7fd7fd0b7000-7fd7fd0b8000 r--p 00005000 00:20 22210                      /usr/lib/libXfixes.so.3.1.0
+7fd7fd0b8000-7fd7fd0b9000 r--p 00005000 00:20 22210                      /usr/lib/libXfixes.so.3.1.0
+7fd7fd0b9000-7fd7fd0ba000 rw-p 00006000 00:20 22210                      /usr/lib/libXfixes.so.3.1.0
+7fd7fd0ba000-7fd7fd0bd000 r--p 00000000 00:20 37466                      /usr/lib/libXcursor.so.1.0.2
+7fd7fd0bd000-7fd7fd0c3000 r-xp 00003000 00:20 37466                      /usr/lib/libXcursor.so.1.0.2
+7fd7fd0c3000-7fd7fd0c5000 r--p 00009000 00:20 37466                      /usr/lib/libXcursor.so.1.0.2
+7fd7fd0c5000-7fd7fd0c6000 r--p 0000a000 00:20 37466                      /usr/lib/libXcursor.so.1.0.2
+7fd7fd0c6000-7fd7fd0c7000 rw-p 0000b000 00:20 37466                      /usr/lib/libXcursor.so.1.0.2
+7fd7fd0c7000-7fd7fd0e1000 r--p 00000000 00:20 24856                      /usr/lib/libxml2.so.16.1.4
+7fd7fd0e1000-7fd7fd1be000 r-xp 0001a000 00:20 24856                      /usr/lib/libxml2.so.16.1.4
+7fd7fd1be000-7fd7fd201000 r--p 000f7000 00:20 24856                      /usr/lib/libxml2.so.16.1.4
+7fd7fd201000-7fd7fd20a000 r--p 0013a000 00:20 24856                      /usr/lib/libxml2.so.16.1.4
+7fd7fd20a000-7fd7fd20b000 rw-p 00143000 00:20 24856                      /usr/lib/libxml2.so.16.1.4
+7fd7fd20b000-7fd7fd20c000 rw-p 00000000 00:00 0 
+7fd7fd20c000-7fd7fd20e000 r--p 00000000 00:20 32731                      /usr/lib/libxkbregistry.so.0.13.2
+7fd7fd20e000-7fd7fd212000 r-xp 00002000 00:20 32731                      /usr/lib/libxkbregistry.so.0.13.2
+7fd7fd212000-7fd7fd214000 r--p 00006000 00:20 32731                      /usr/lib/libxkbregistry.so.0.13.2
+7fd7fd214000-7fd7fd215000 r--p 00008000 00:20 32731                      /usr/lib/libxkbregistry.so.0.13.2
+7fd7fd215000-7fd7fd216000 rw-p 00009000 00:20 32731                      /usr/lib/libxkbregistry.so.0.13.2
+7fd7fd216000-7fd7fd217000 rw-p 00000000 00:00 0 
+7fd7fd217000-7fd7fd21a000 r--p 00000000 00:20 22223                      /usr/lib/libXi.so.6.1.0
+7fd7fd21a000-7fd7fd227000 r-xp 00003000 00:20 22223                      /usr/lib/libXi.so.6.1.0
+7fd7fd227000-7fd7fd22a000 r--p 00010000 00:20 22223                      /usr/lib/libXi.so.6.1.0
+7fd7fd22a000-7fd7fd22b000 r--p 00012000 00:20 22223                      /usr/lib/libXi.so.6.1.0
+7fd7fd22b000-7fd7fd22c000 rw-p 00013000 00:20 22223                      /usr/lib/libXi.so.6.1.0
+7fd7fd22c000-7fd7fd22d000 r--p 00000000 00:20 37442                      /usr/lib/libXcomposite.so.1.0.0
+7fd7fd22d000-7fd7fd22e000 r-xp 00001000 00:20 37442                      /usr/lib/libXcomposite.so.1.0.0
+7fd7fd22e000-7fd7fd22f000 r--p 00002000 00:20 37442                      /usr/lib/libXcomposite.so.1.0.0
+7fd7fd22f000-7fd7fd230000 r--p 00002000 00:20 37442                      /usr/lib/libXcomposite.so.1.0.0
+7fd7fd230000-7fd7fd231000 rw-p 00003000 00:20 37442                      /usr/lib/libXcomposite.so.1.0.0
+7fd7fd231000-7fd7fd233000 r--p 00000000 00:20 37565                      /usr/lib/libXrandr.so.2.2.0
+7fd7fd233000-7fd7fd23a000 r-xp 00002000 00:20 37565                      /usr/lib/libXrandr.so.2.2.0
+7fd7fd23a000-7fd7fd23c000 r--p 00009000 00:20 37565                      /usr/lib/libXrandr.so.2.2.0
+7fd7fd23c000-7fd7fd23d000 r--p 0000a000 00:20 37565                      /usr/lib/libXrandr.so.2.2.0
+7fd7fd23d000-7fd7fd23e000 rw-p 0000b000 00:20 37565                      /usr/lib/libXrandr.so.2.2.0
+7fd7fd23e000-7fd7fd240000 r--p 00000000 00:20 23662                      /usr/lib/libXrender.so.1.3.0
+7fd7fd240000-7fd7fd247000 r-xp 00002000 00:20 23662                      /usr/lib/libXrender.so.1.3.0
+7fd7fd247000-7fd7fd248000 r--p 00009000 00:20 23662                      /usr/lib/libXrender.so.1.3.0
+7fd7fd248000-7fd7fd249000 r--p 0000a000 00:20 23662                      /usr/lib/libXrender.so.1.3.0
+7fd7fd249000-7fd7fd24a000 rw-p 0000b000 00:20 23662                      /usr/lib/libXrender.so.1.3.0
+7fd7fd24a000-7fd7fd24b000 r--p 00000000 00:20 30779                      /usr/lib/libXxf86vm.so.1.0.0
+7fd7fd24b000-7fd7fd24e000 r-xp 00001000 00:20 30779                      /usr/lib/libXxf86vm.so.1.0.0
+7fd7fd24e000-7fd7fd24f000 r--p 00004000 00:20 30779                      /usr/lib/libXxf86vm.so.1.0.0
+7fd7fd24f000-7fd7fd250000 r--p 00004000 00:20 30779                      /usr/lib/libXxf86vm.so.1.0.0
+7fd7fd250000-7fd7fd251000 rw-p 00005000 00:20 30779                      /usr/lib/libXxf86vm.so.1.0.0
+7fd7fd251000-7fd7fd252000 r--p 00000000 00:20 37549                      /usr/lib/libXinerama.so.1.0.0
+7fd7fd252000-7fd7fd253000 r-xp 00001000 00:20 37549                      /usr/lib/libXinerama.so.1.0.0
+7fd7fd253000-7fd7fd254000 r--p 00002000 00:20 37549                      /usr/lib/libXinerama.so.1.0.0
+7fd7fd254000-7fd7fd255000 r--p 00002000 00:20 37549                      /usr/lib/libXinerama.so.1.0.0
+7fd7fd255000-7fd7fd256000 rw-p 00003000 00:20 37549                      /usr/lib/libXinerama.so.1.0.0
+7fd7fd256000-7fd7fd258000 r--p 00000000 00:20 18385                      /usr/lib/libXdmcp.so.6.0.0
+7fd7fd258000-7fd7fd25a000 r-xp 00002000 00:20 18385                      /usr/lib/libXdmcp.so.6.0.0
+7fd7fd25a000-7fd7fd25c000 r--p 00004000 00:20 18385                      /usr/lib/libXdmcp.so.6.0.0
+7fd7fd25c000-7fd7fd25d000 r--p 00005000 00:20 18385                      /usr/lib/libXdmcp.so.6.0.0
+7fd7fd25d000-7fd7fd25e000 rw-p 00006000 00:20 18385                      /usr/lib/libXdmcp.so.6.0.0
+7fd7fd25e000-7fd7fd26a000 r--p 00000000 00:20 18523                      /usr/lib/libxcb.so.1.1.0
+7fd7fd26a000-7fd7fd27e000 r-xp 0000c000 00:20 18523                      /usr/lib/libxcb.so.1.1.0
+7fd7fd27e000-7fd7fd287000 r--p 00020000 00:20 18523                      /usr/lib/libxcb.so.1.1.0
+7fd7fd287000-7fd7fd288000 r--p 00028000 00:20 18523                      /usr/lib/libxcb.so.1.1.0
+7fd7fd288000-7fd7fd289000 rw-p 00029000 00:20 18523                      /usr/lib/libxcb.so.1.1.0
+7fd7fd289000-7fd7fd2a0000 r--p 00000000 00:20 20888                      /usr/lib/libX11.so.6.4.0
+7fd7fd2a0000-7fd7fd341000 r-xp 00017000 00:20 20888                      /usr/lib/libX11.so.6.4.0
+7fd7fd341000-7fd7fd3d4000 r--p 000b8000 00:20 20888                      /usr/lib/libX11.so.6.4.0
+7fd7fd3d4000-7fd7fd3d7000 r--p 0014a000 00:20 20888                      /usr/lib/libX11.so.6.4.0
+7fd7fd3d7000-7fd7fd3db000 rw-p 0014d000 00:20 20888                      /usr/lib/libX11.so.6.4.0
+7fd7fd3db000-7fd7fd3df000 r--p 00000000 00:20 22132                      /usr/lib/libXext.so.6.4.0
+7fd7fd3df000-7fd7fd3ea000 r-xp 00004000 00:20 22132                      /usr/lib/libXext.so.6.4.0
+7fd7fd3ea000-7fd7fd3ed000 r--p 0000f000 00:20 22132                      /usr/lib/libXext.so.6.4.0
+7fd7fd3ed000-7fd7fd3ee000 r--p 00011000 00:20 22132                      /usr/lib/libXext.so.6.4.0
+7fd7fd3ee000-7fd7fd3ef000 rw-p 00012000 00:20 22132                      /usr/lib/libXext.so.6.4.0
+7fd7fd3ef000-7fd7fd3f6000 r--p 00000000 00:20 2897380                    /usr/lib/wine/x86_64-unix/winex11.so
+7fd7fd3f6000-7fd7fd441000 r-xp 00007000 00:20 2897380                    /usr/lib/wine/x86_64-unix/winex11.so
+7fd7fd441000-7fd7fd45b000 r--p 00052000 00:20 2897380                    /usr/lib/wine/x86_64-unix/winex11.so
+7fd7fd45b000-7fd7fd45f000 r--p 0006c000 00:20 2897380                    /usr/lib/wine/x86_64-unix/winex11.so
+7fd7fd45f000-7fd7fd460000 rw-p 00070000 00:20 2897380                    /usr/lib/wine/x86_64-unix/winex11.so
+7fd7fd460000-7fd7fd464000 rw-p 00000000 00:00 0 
+7fd7fd464000-7fd7fd465000 r--p 00000000 00:20 2897384                    /usr/lib/wine/x86_64-unix/ws2_32.so
+7fd7fd465000-7fd7fd468000 r-xp 00001000 00:20 2897384                    /usr/lib/wine/x86_64-unix/ws2_32.so
+7fd7fd468000-7fd7fd469000 r--p 00004000 00:20 2897384                    /usr/lib/wine/x86_64-unix/ws2_32.so
+7fd7fd469000-7fd7fd46a000 r--p 00005000 00:20 2897384                    /usr/lib/wine/x86_64-unix/ws2_32.so
+7fd7fd46a000-7fd7fd46b000 rw-p 00006000 00:20 2897384                    /usr/lib/wine/x86_64-unix/ws2_32.so
+7fd7fd46b000-7fd7fd46e000 r--p 00000000 00:20 2762440                    /usr/lib/libnss_resolve.so.2
+7fd7fd46e000-7fd7fd4a2000 r-xp 00003000 00:20 2762440                    /usr/lib/libnss_resolve.so.2
+7fd7fd4a2000-7fd7fd4bb000 r--p 00037000 00:20 2762440                    /usr/lib/libnss_resolve.so.2
+7fd7fd4bb000-7fd7fd4c2000 r--p 00050000 00:20 2762440                    /usr/lib/libnss_resolve.so.2
+7fd7fd4c2000-7fd7fd4c3000 rw-p 00057000 00:20 2762440                    /usr/lib/libnss_resolve.so.2
+7fd7fd4c3000-7fd7fd4c7000 r--p 00000000 00:20 2762439                    /usr/lib/libnss_mymachines.so.2
+7fd7fd4c7000-7fd7fd519000 r-xp 00004000 00:20 2762439                    /usr/lib/libnss_mymachines.so.2
+7fd7fd519000-7fd7fd533000 r--p 00056000 00:20 2762439                    /usr/lib/libnss_mymachines.so.2
+7fd7fd533000-7fd7fd537000 r--p 00070000 00:20 2762439                    /usr/lib/libnss_mymachines.so.2
+7fd7fd537000-7fd7fd538000 rw-p 00074000 00:20 2762439                    /usr/lib/libnss_mymachines.so.2
+7fd7fd538000-7fd7fd53b000 r--p 00000000 00:20 2748873                    /usr/lib/libresolv.so.2
+7fd7fd53b000-7fd7fd544000 r-xp 00003000 00:20 2748873                    /usr/lib/libresolv.so.2
+7fd7fd544000-7fd7fd547000 r--p 0000c000 00:20 2748873                    /usr/lib/libresolv.so.2
+7fd7fd547000-7fd7fd548000 r--p 0000f000 00:20 2748873                    /usr/lib/libresolv.so.2
+7fd7fd548000-7fd7fd549000 rw-p 00010000 00:20 2748873                    /usr/lib/libresolv.so.2
+7fd7fd549000-7fd7fd54b000 rw-p 00000000 00:00 0 
+7fd7fd54b000-7fd7fd575000 r--s 00000000 00:20 2770138                    /var/cache/fontconfig/f2e43df3287529323e79e7929dc44cc9-le64.cache-12
+7fd7fd575000-7fd7fd68f000 r--s 00000000 00:20 2952887                    /var/cache/fontconfig/923e285e415b1073c8df160bee08820f-le64.cache-12
+7fd7fd68f000-7fd7fd691000 r--p 00000000 00:20 2750055                    /usr/lib/libexpat.so.1.14.0
+7fd7fd691000-7fd7fd6b4000 r-xp 00002000 00:20 2750055                    /usr/lib/libexpat.so.1.14.0
+7fd7fd6b4000-7fd7fd6bd000 r--p 00025000 00:20 2750055                    /usr/lib/libexpat.so.1.14.0
+7fd7fd6bd000-7fd7fd6bf000 r--p 0002e000 00:20 2750055                    /usr/lib/libexpat.so.1.14.0
+7fd7fd6bf000-7fd7fd6c0000 rw-p 00030000 00:20 2750055                    /usr/lib/libexpat.so.1.14.0
+7fd7fd6c0000-7fd7fd6c6000 r--p 00000000 00:20 2769768                    /usr/lib/libfontconfig.so.1.17.0
+7fd7fd6c6000-7fd7fd6fc000 r-xp 00006000 00:20 2769768                    /usr/lib/libfontconfig.so.1.17.0
+7fd7fd6fc000-7fd7fd732000 r--p 0003c000 00:20 2769768                    /usr/lib/libfontconfig.so.1.17.0
+7fd7fd732000-7fd7fd73b000 r--p 00072000 00:20 2769768                    /usr/lib/libfontconfig.so.1.17.0
+7fd7fd73b000-7fd7fd73c000 rw-p 0007b000 00:20 2769768                    /usr/lib/libfontconfig.so.1.17.0
+7fd7fd73c000-7fd7fd73f000 r--p 00000000 00:20 17037                      /usr/lib/libpcre2-8.so.0.16.1
+7fd7fd73f000-7fd7fd7c1000 r-xp 00003000 00:20 17037                      /usr/lib/libpcre2-8.so.0.16.1
+7fd7fd7c1000-7fd7fd7ed000 r--p 00085000 00:20 17037                      /usr/lib/libpcre2-8.so.0.16.1
+7fd7fd7ed000-7fd7fd7ee000 r--p 000b0000 00:20 17037                      /usr/lib/libpcre2-8.so.0.16.1
+7fd7fd7ee000-7fd7fd7ef000 rw-p 000b1000 00:20 17037                      /usr/lib/libpcre2-8.so.0.16.1
+7fd7fd7ef000-7fd7fd7f1000 r--p 00000000 00:20 24430                      /usr/lib/libgraphite2.so.3.3.1
+7fd7fd7f1000-7fd7fd80a000 r-xp 00002000 00:20 24430                      /usr/lib/libgraphite2.so.3.3.1
+7fd7fd80a000-7fd7fd80f000 r--p 0001b000 00:20 24430                      /usr/lib/libgraphite2.so.3.3.1
+7fd7fd80f000-7fd7fd811000 r--p 0001f000 00:20 24430                      /usr/lib/libgraphite2.so.3.3.1
+7fd7fd811000-7fd7fd812000 rw-p 00021000 00:20 24430                      /usr/lib/libgraphite2.so.3.3.1
+7fd7fd812000-7fd7fd830000 r--p 00000000 00:20 2769136                    /usr/lib/libglib-2.0.so.0.9000.2
+7fd7fd830000-7fd7fd8df000 r-xp 0001e000 00:20 2769136                    /usr/lib/libglib-2.0.so.0.9000.2
+7fd7fd8df000-7fd7fd974000 r--p 000cd000 00:20 2769136                    /usr/lib/libglib-2.0.so.0.9000.2
+7fd7fd974000-7fd7fd975000 r--p 00162000 00:20 2769136                    /usr/lib/libglib-2.0.so.0.9000.2
+7fd7fd975000-7fd7fd976000 rw-p 00163000 00:20 2769136                    /usr/lib/libglib-2.0.so.0.9000.2
+7fd7fd976000-7fd7fd977000 rw-p 00000000 00:00 0 
+7fd7fd977000-7fd7fd984000 r--p 00000000 00:20 2770415                    /usr/lib/libharfbuzz.so.0.61520.0
+7fd7fd984000-7fd7fdabc000 r-xp 0000d000 00:20 2770415                    /usr/lib/libharfbuzz.so.0.61520.0
+7fd7fdabc000-7fd7fdaf5000 r--p 00145000 00:20 2770415                    /usr/lib/libharfbuzz.so.0.61520.0
+7fd7fdaf5000-7fd7fdaf7000 r--p 0017d000 00:20 2770415                    /usr/lib/libharfbuzz.so.0.61520.0
+7fd7fdaf7000-7fd7fdaf8000 rw-p 0017f000 00:20 2770415                    /usr/lib/libharfbuzz.so.0.61520.0
+7fd7fdaf8000-7fd7fdaf9000 r--p 00000000 00:20 2750074                    /usr/lib/libbrotlicommon.so.1.2.1
+7fd7fdaf9000-7fd7fdafa000 r-xp 00001000 00:20 2750074                    /usr/lib/libbrotlicommon.so.1.2.1
+7fd7fdafa000-7fd7fdb19000 r--p 00002000 00:20 2750074                    /usr/lib/libbrotlicommon.so.1.2.1
+7fd7fdb19000-7fd7fdb1a000 r--p 00021000 00:20 2750074                    /usr/lib/libbrotlicommon.so.1.2.1
+7fd7fdb1a000-7fd7fdb1b000 rw-p 00022000 00:20 2750074                    /usr/lib/libbrotlicommon.so.1.2.1
+7fd7fdb1b000-7fd7fdb21000 r--p 00000000 00:20 23274                      /usr/lib/libfreetype.so.6.20.7
+7fd7fdb21000-7fd7fdbca000 r-xp 00006000 00:20 23274                      /usr/lib/libfreetype.so.6.20.7
+7fd7fdbca000-7fd7fdbf7000 r--p 000af000 00:20 23274                      /usr/lib/libfreetype.so.6.20.7
+7fd7fdbf7000-7fd7fdbff000 r--p 000db000 00:20 23274                      /usr/lib/libfreetype.so.6.20.7
+7fd7fdbff000-7fd7fdc00000 rw-p 000e3000 00:20 23274                      /usr/lib/libfreetype.so.6.20.7
+7fd7fdc00000-7fd7fdc0c000 r--p 00000000 00:20 2897366                    /usr/lib/wine/x86_64-unix/win32u.so
+7fd7fdc0c000-7fd7fdd44000 r-xp 0000c000 00:20 2897366                    /usr/lib/wine/x86_64-unix/win32u.so
+7fd7fdd44000-7fd7fddc0000 r--p 00144000 00:20 2897366                    /usr/lib/wine/x86_64-unix/win32u.so
+7fd7fddc0000-7fd7fddde000 r--p 001c0000 00:20 2897366                    /usr/lib/wine/x86_64-unix/win32u.so
+7fd7fddde000-7fd7fddec000 rw-p 001de000 00:20 2897366                    /usr/lib/wine/x86_64-unix/win32u.so
+7fd7fddec000-7fd7fde5c000 rw-p 00000000 00:00 0 
+7fd7fde5c000-7fd7fde5d000 r--p 00000000 00:20 18398                      /usr/lib/libXau.so.6.0.0
+7fd7fde5d000-7fd7fde5e000 r-xp 00001000 00:20 18398                      /usr/lib/libXau.so.6.0.0
+7fd7fde5e000-7fd7fde5f000 r--p 00002000 00:20 18398                      /usr/lib/libXau.so.6.0.0
+7fd7fde5f000-7fd7fde60000 r--p 00002000 00:20 18398                      /usr/lib/libXau.so.6.0.0
+7fd7fde60000-7fd7fde61000 rw-p 00003000 00:20 18398                      /usr/lib/libXau.so.6.0.0
+7fd7fde61000-7fd7fde62000 r--p 00000000 00:20 176319                     /usr/lib/libnss_mdns_minimal.so.2
+7fd7fde62000-7fd7fde64000 r-xp 00001000 00:20 176319                     /usr/lib/libnss_mdns_minimal.so.2
+7fd7fde64000-7fd7fde65000 r--p 00003000 00:20 176319                     /usr/lib/libnss_mdns_minimal.so.2
+7fd7fde65000-7fd7fde66000 r--p 00003000 00:20 176319                     /usr/lib/libnss_mdns_minimal.so.2
+7fd7fde66000-7fd7fde67000 rw-p 00004000 00:20 176319                     /usr/lib/libnss_mdns_minimal.so.2
+7fd7fde67000-7fd7fde68000 r--p 00000000 00:20 2897096                    /usr/lib/wine/x86_64-unix/dnsapi.so
+7fd7fde68000-7fd7fde69000 r-xp 00001000 00:20 2897096                    /usr/lib/wine/x86_64-unix/dnsapi.so
+7fd7fde69000-7fd7fde6a000 r--p 00002000 00:20 2897096                    /usr/lib/wine/x86_64-unix/dnsapi.so
+7fd7fde6a000-7fd7fde6b000 r--p 00002000 00:20 2897096                    /usr/lib/wine/x86_64-unix/dnsapi.so
+7fd7fde6b000-7fd7fde6c000 rw-p 00003000 00:20 2897096                    /usr/lib/wine/x86_64-unix/dnsapi.so
+7fd7fde6c000-7fd7fde72000 r--p 00000000 00:20 23201                      /usr/lib/libpng16.so.16.59.0
+7fd7fde72000-7fd7fde9d000 r-xp 00006000 00:20 23201                      /usr/lib/libpng16.so.16.59.0
+7fd7fde9d000-7fd7fdea7000 r--p 00031000 00:20 23201                      /usr/lib/libpng16.so.16.59.0
+7fd7fdea7000-7fd7fdea8000 r--p 0003a000 00:20 23201                      /usr/lib/libpng16.so.16.59.0
+7fd7fdea8000-7fd7fdea9000 rw-p 0003b000 00:20 23201                      /usr/lib/libpng16.so.16.59.0
+7fd7fdea9000-7fd7fdeb9000 r--p 00000000 00:20 2748853                    /usr/lib/libm.so.6
+7fd7fdeb9000-7fd7fdf55000 r-xp 00010000 00:20 2748853                    /usr/lib/libm.so.6
+7fd7fdf55000-7fd7fdfde000 r--p 000ac000 00:20 2748853                    /usr/lib/libm.so.6
+7fd7fdfde000-7fd7fdfdf000 r--p 00134000 00:20 2748853                    /usr/lib/libm.so.6
+7fd7fdfdf000-7fd7fdfe0000 rw-p 00135000 00:20 2748853                    /usr/lib/libm.so.6
+7fd7fdfe0000-7fd7fe3f0000 rw-p 00000000 00:00 0 
+7fd7fe3f0000-7fd7fe3f2000 r--p 00000000 00:20 2898482                    /usr/share/wine/fonts/vgasys.fon
+7fd7fe3f2000-7fd7fe3fa000 r--s 00000000 00:20 2770153                    /var/cache/fontconfig/a9166a13c4a4e072c9ea2dae19ae425f-le64.cache-12
+7fd7fe3fa000-7fd7fe400000 r--s 00000000 00:20 2770128                    /var/cache/fontconfig/b67b32625a2bb51b023d3814a918f351-le64.cache-12
+7fd7fe400000-7fd7fe6ed000 r--p 00000000 00:20 2921495                    /usr/lib/locale/locale-archive
+7fd7fe6ed000-7fd7fe6ee000 r--s 00000000 00:20 2952897                    /var/cache/fontconfig/ab9904bdf98f0aca3b84bd9a696167b1-le64.cache-12
+7fd7fe6ee000-7fd7fe6f1000 r--s 00000000 00:20 2770108                    /var/cache/fontconfig/ec9db0aec63b087e87fa5135389d951c-le64.cache-12
+7fd7fe6f1000-7fd7fe6f4000 r--s 00000000 00:20 2770103                    /var/cache/fontconfig/f6b893a7224233d96cb72fd88691c0b4-le64.cache-12
+7fd7fe6f4000-7fd7fe700000 r--s 00000000 00:20 2770098                    /var/cache/fontconfig/4b31aef11cb0687b6d280d34cbe23592-le64.cache-12
+7fd7fe700000-7fd7ff000000 rw-p 00000000 00:00 0 
+7fd7ff000000-7fd7ff001000 r--s 00000000 00:20 2952892                    /var/cache/fontconfig/061e4bb214a55cfecd58789ba388a75a-le64.cache-12
+7fd7ff001000-7fd7ff006000 r--s 00000000 00:20 197897437                  /home/sky/.cache/fontconfig/6d2d93902e7243392c66db9967b909b2-le64.cache-12
+7fd7ff006000-7fd7ff00a000 r--s 00000000 00:20 56925001                   /home/sky/.cache/fontconfig/8c8a29851ae432780cdb0c854733c51c-le64.cache-12
+7fd7ff00a000-7fd7ff010000 r--s 00000000 00:20 56924996                   /home/sky/.cache/fontconfig/33312f9923064d73906cfd819a9831da-le64.cache-12
+7fd7ff010000-7fd7ff012000 r--p 00000000 00:20 17009                      /usr/lib/libbz2.so.1.0.8
+7fd7ff012000-7fd7ff01f000 r-xp 00002000 00:20 17009                      /usr/lib/libbz2.so.1.0.8
+7fd7ff01f000-7fd7ff021000 r--p 0000f000 00:20 17009                      /usr/lib/libbz2.so.1.0.8
+7fd7ff021000-7fd7ff022000 r--p 00010000 00:20 17009                      /usr/lib/libbz2.so.1.0.8
+7fd7ff022000-7fd7ff023000 rw-p 00011000 00:20 17009                      /usr/lib/libbz2.so.1.0.8
+7fd7ff023000-7fd7ff026000 r--p 00000000 00:20 2749632                    /usr/lib/libz.so.1.4
+7fd7ff026000-7fd7ff036000 r-xp 00003000 00:20 2749632                    /usr/lib/libz.so.1.4
+7fd7ff036000-7fd7ff03c000 r--p 00013000 00:20 2749632                    /usr/lib/libz.so.1.4
+7fd7ff03c000-7fd7ff03d000 r--p 00019000 00:20 2749632                    /usr/lib/libz.so.1.4
+7fd7ff03d000-7fd7ff03e000 rw-p 0001a000 00:20 2749632                    /usr/lib/libz.so.1.4
+7fd7ff03e000-7fd7ff13e000 rw-p 00000000 00:00 0 
+7fd7ff13e000-7fd7ff146000 r--p 00000000 00:20 2897359                    /usr/lib/wine/x86_64-unix/ntdll.so
+7fd7ff146000-7fd7ff1b2000 r-xp 00008000 00:20 2897359                    /usr/lib/wine/x86_64-unix/ntdll.so
+7fd7ff1b2000-7fd7ff1d2000 r--p 00074000 00:20 2897359                    /usr/lib/wine/x86_64-unix/ntdll.so
+7fd7ff1d2000-7fd7ff1d4000 r--p 00094000 00:20 2897359                    /usr/lib/wine/x86_64-unix/ntdll.so
+7fd7ff1d4000-7fd7ff1d6000 rw-p 00096000 00:20 2897359                    /usr/lib/wine/x86_64-unix/ntdll.so
+7fd7ff1d6000-7fd7ff200000 rw-p 00000000 00:00 0 
+7fd7ff200000-7fd7ff224000 r--p 00000000 00:20 2748843                    /usr/lib/libc.so.6
+7fd7ff224000-7fd7ff39f000 r-xp 00024000 00:20 2748843                    /usr/lib/libc.so.6
+7fd7ff39f000-7fd7ff415000 r--p 0019f000 00:20 2748843                    /usr/lib/libc.so.6
+7fd7ff415000-7fd7ff419000 r--p 00214000 00:20 2748843                    /usr/lib/libc.so.6
+7fd7ff419000-7fd7ff41b000 rw-p 00218000 00:20 2748843                    /usr/lib/libc.so.6
+7fd7ff41b000-7fd7ff423000 rw-p 00000000 00:00 0 
+7fd7ff423000-7fd7ff424000 r--p 00000000 00:20 2750077                    /usr/lib/libbrotlidec.so.1.2.1
+7fd7ff424000-7fd7ff42e000 r-xp 00001000 00:20 2750077                    /usr/lib/libbrotlidec.so.1.2.1
+7fd7ff42e000-7fd7ff431000 r--p 0000b000 00:20 2750077                    /usr/lib/libbrotlidec.so.1.2.1
+7fd7ff431000-7fd7ff432000 r--p 0000d000 00:20 2750077                    /usr/lib/libbrotlidec.so.1.2.1
+7fd7ff432000-7fd7ff433000 rw-p 0000e000 00:20 2750077                    /usr/lib/libbrotlidec.so.1.2.1
+7fd7ff433000-7fd7ff434000 rw-p 00000000 00:00 0 
+7fd7ff434000-7fd7ff435000 rw-p 00000000 00:00 0 
+7fd7ff435000-7fd7ff476000 rw-p 00000000 00:00 0 
+7fd7ff476000-7fd7ff47a000 r--p 00000000 00:20 4246                       /usr/lib/libgcc_s.so.1
+7fd7ff47a000-7fd7ff49d000 r-xp 00004000 00:20 4246                       /usr/lib/libgcc_s.so.1
+7fd7ff49d000-7fd7ff4a1000 r--p 00027000 00:20 4246                       /usr/lib/libgcc_s.so.1
+7fd7ff4a1000-7fd7ff4a2000 r--p 0002b000 00:20 4246                       /usr/lib/libgcc_s.so.1
+7fd7ff4a2000-7fd7ff4a3000 rw-p 0002c000 00:20 4246                       /usr/lib/libgcc_s.so.1
+7fd7ff4a3000-7fd7ff4a6000 rw-p 00000000 00:00 0 
+7fd7ff4a6000-7fd7ff4a7000 r--p 00000000 00:37 2091487                    /tmp/opencode/allow_ptrace.so
+7fd7ff4a7000-7fd7ff4a8000 r-xp 00001000 00:37 2091487                    /tmp/opencode/allow_ptrace.so
+7fd7ff4a8000-7fd7ff4a9000 r--p 00002000 00:37 2091487                    /tmp/opencode/allow_ptrace.so
+7fd7ff4a9000-7fd7ff4aa000 r--p 00002000 00:37 2091487                    /tmp/opencode/allow_ptrace.so
+7fd7ff4aa000-7fd7ff4ab000 rw-p 00003000 00:37 2091487                    /tmp/opencode/allow_ptrace.so
+7fd7ff4ab000-7fd7ff4ad000 rw-p 00000000 00:00 0 
+7fd7ff4ad000-7fd7ff4d2000 r--p 00000000 00:20 3038322                    /etc/ld.so.cache
+7fd7ff4d2000-7fd7ff4d3000 r--p 00000000 00:20 2748834                    /usr/lib/ld-linux-x86-64.so.2
+7fd7ff4d3000-7fd7ff500000 r-xp 00001000 00:20 2748834                    /usr/lib/ld-linux-x86-64.so.2
+7fd7ff500000-7fd7ff50f000 r--p 0002e000 00:20 2748834                    /usr/lib/ld-linux-x86-64.so.2
+7fd7ff50f000-7fd7ff511000 r--p 0003d000 00:20 2748834                    /usr/lib/ld-linux-x86-64.so.2
+7fd7ff511000-7fd7ff512000 rw-p 0003f000 00:20 2748834                    /usr/lib/ld-linux-x86-64.so.2
+7fd7ff512000-7fd7ff513000 rw-p 00000000 00:00 0 
+7fd7ff513000-7fd7ff514000 r--p 00000000 00:20 2897367                    /usr/lib/wine/x86_64-unix/wine
+7fd7ff514000-7fd7ff515000 r-xp 00001000 00:20 2897367                    /usr/lib/wine/x86_64-unix/wine
+7fd7ff515000-7fd7ff516000 r--p 00002000 00:20 2897367                    /usr/lib/wine/x86_64-unix/wine
+7fd7ff516000-7fd7ff517000 r--p 00002000 00:20 2897367                    /usr/lib/wine/x86_64-unix/wine
+7fd7ff517000-7fd7ff518000 rw-p 00003000 00:20 2897367                    /usr/lib/wine/x86_64-unix/wine
+7fd7ff518000-7fd7ff51c000 r--p 00000000 00:00 0                          [vvar]
+7fd7ff51c000-7fd7ff51e000 r--p 00000000 00:00 0                          [vvar_vclock]
+7fd7ff51e000-7fd7ff520000 r-xp 00000000 00:00 0                          [vdso]
+7fd7ff520000-7fd7ff521000 r--p 00000000 00:20 2897368                    /usr/lib/wine/x86_64-unix/wine-preloader
+7fd7ff521000-7fd7ff523000 r-xp 00001000 00:20 2897368                    /usr/lib/wine/x86_64-unix/wine-preloader
+7fd7ff523000-7fd7ff524000 r--p 00003000 00:20 2897368                    /usr/lib/wine/x86_64-unix/wine-preloader
+7fd7ff524000-7fd7ff526000 rw-p 00003000 00:20 2897368                    /usr/lib/wine/x86_64-unix/wine-preloader
+7ffe317cc000-7ffe317ef000 rw-p 00000000 00:00 0                          [stack]
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]
+0x000000007a350000: 4d 5a 90 00
+0x000000007a50be50: 55 8b ec 6a ff 68 67 8f 6e 7a 64 a1 00 00 00 00
+detached
