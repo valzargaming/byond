@@ -32,4 +32,47 @@ class ByondTest extends TestCase
         $expectedByondTimestamp = round(($unixTimestamp - 946684800) * 10);
         $this->assertEquals($expectedByondTimestamp, Byond::convertToByondFromTimestamp($isoTimestamp));
     }
+
+    public function testConvertToByondFromInvalidTimestampThrows()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        Byond::convertToByondFromTimestamp('not-a-timestamp');
+    }
+
+    public function testIsValidProfilePage()
+    {
+        $this->assertTrue(Byond::isValidProfilePage("general\n\tkey = \"Example\""));
+        $this->assertFalse(Byond::isValidProfilePage('<html>Not found</html>'));
+    }
+
+    public function testParseProfileFields()
+    {
+        $page = implode("\n", [
+            'general',
+            "\tkey = \"Example User\"",
+            "\tgender = \"neuter\"",
+            "\tjoined = \"2020-01-15\"",
+            "\tdesc = \"Says \\\"hello\\\" and uses \\\\ slash\"",
+            "\thome_page = \"https://example.com/\"",
+        ]);
+
+        $this->assertEquals('Example User', Byond::parseKey($page));
+        $this->assertEquals('neuter', Byond::parseGender($page));
+        $this->assertEquals('2020-01-15', Byond::parseJoined($page));
+        $this->assertEquals('Says "hello" and uses \\ slash', Byond::parseDesc($page));
+        $this->assertEquals('https://example.com/', Byond::parseHomePage($page));
+    }
+
+    public function testParseEscapedTrailingBackslash()
+    {
+        $page = 'desc = "ends with backslash\\\\"';
+        $this->assertEquals('ends with backslash\\', Byond::parseDesc($page));
+    }
+
+    public function testParseMissingAndUnterminatedFields()
+    {
+        $this->assertFalse(Byond::parseKey('general'));
+        $this->assertFalse(Byond::parse('key = "unterminated', 'key = "'));
+        $this->assertFalse(Byond::parse('desc = "trailing\\', 'desc = "'));
+    }
 }
