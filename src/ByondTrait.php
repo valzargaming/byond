@@ -118,9 +118,10 @@ trait ByondTrait
      */
     public static function bansearch_centcom(string $ckey, bool $prettyprint = true, string $userAgent = self::DEFAULT_USER_AGENT): string|false
     {
+        if (trim($ckey) === '') return false;
         $ch = curl_init(self::CENTCOM_URL_BAN_SEARCH . rawurlencode($ckey));
         if ($ch === false) return false;
-        curl_setopt_array($ch, [
+        $options = [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_HTTPGET => true,
             CURLOPT_USERAGENT => $userAgent,
@@ -128,7 +129,15 @@ trait ByondTrait
             CURLOPT_MAXREDIRS => 5,
             CURLOPT_TIMEOUT => 5,
             CURLOPT_CONNECTTIMEOUT => 2,
-        ]);
+        ];
+        if (defined('CURLOPT_PROTOCOLS_STR') && defined('CURLOPT_REDIR_PROTOCOLS_STR')) {
+            $options[CURLOPT_PROTOCOLS_STR] = 'http,https';
+            $options[CURLOPT_REDIR_PROTOCOLS_STR] = 'http,https';
+        } elseif (defined('CURLPROTO_HTTP') && defined('CURLPROTO_HTTPS')) {
+            $options[CURLOPT_PROTOCOLS] = CURLPROTO_HTTP | CURLPROTO_HTTPS;
+            $options[CURLOPT_REDIR_PROTOCOLS] = CURLPROTO_HTTP | CURLPROTO_HTTPS;
+        }
+        curl_setopt_array($ch, $options);
         $response = curl_exec($ch);
         if ($response === false) return false;
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -155,7 +164,7 @@ trait ByondTrait
      */
     public static function isValidProfilePage(string $page): bool
     {
-        return str_starts_with($page, 'general');
+        return preg_match('/^general(?:\r?\n|$)/', $page) === 1;
     }
 
     /**
@@ -167,9 +176,10 @@ trait ByondTrait
      */
     public static function getProfilePage(string $ckey, string $userAgent = self::DEFAULT_USER_AGENT): string|false 
     {
+        if (trim($ckey) === '') return false;
         $ch = curl_init(self::MEMBERS . rawurlencode($ckey) . '?format=text');
         if ($ch === false) return false;
-        curl_setopt_array($ch, [
+        $options = [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_HTTPGET => true,
             CURLOPT_USERAGENT => $userAgent,
@@ -177,7 +187,15 @@ trait ByondTrait
             CURLOPT_MAXREDIRS => 5,
             CURLOPT_TIMEOUT => 5,
             CURLOPT_CONNECTTIMEOUT => 2,
-        ]);
+        ];
+        if (defined('CURLOPT_PROTOCOLS_STR') && defined('CURLOPT_REDIR_PROTOCOLS_STR')) {
+            $options[CURLOPT_PROTOCOLS_STR] = 'http,https';
+            $options[CURLOPT_REDIR_PROTOCOLS_STR] = 'http,https';
+        } elseif (defined('CURLPROTO_HTTP') && defined('CURLPROTO_HTTPS')) {
+            $options[CURLOPT_PROTOCOLS] = CURLPROTO_HTTP | CURLPROTO_HTTPS;
+            $options[CURLOPT_REDIR_PROTOCOLS] = CURLPROTO_HTTP | CURLPROTO_HTTPS;
+        }
+        curl_setopt_array($ch, $options);
         $response = curl_exec($ch);
         if ($response === false) return false;
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -311,21 +329,56 @@ trait ByondTrait
      */
     public static function parse(string $page, string $search_string): string|false
     {
-        $strpos = strpos($page, $search_string);
-        if ($strpos === false) return false;
-        $strpos += strlen($search_string);
+        if ($search_string === '') return false;
         $length = strlen($page);
-        $result = '';
-        for ($i = $strpos; $i < $length; $i++) {
-            $ch = $page[$i];
-            if ($ch === '\\') {
-                if ($i + 1 >= $length) return false;
-                $result .= $page[++$i];
+        $searchLen = strlen($search_string);
+        $atLineStart = true;
+        $inQuote = false;
+        $i = 0;
+
+        while ($i < $length) {
+            if (!$inQuote && $atLineStart) {
+                while ($i < $length && ($page[$i] === ' ' || $page[$i] === "\t")) {
+                    $i++;
+                }
+                if ($i + $searchLen <= $length && substr_compare($page, $search_string, $i, $searchLen) === 0) {
+                    $i += $searchLen;
+                    $result = '';
+                    while ($i < $length) {
+                        $ch = $page[$i];
+                        if ($ch === '\\') {
+                            if ($i + 1 >= $length) return false;
+                            $result .= $page[++$i];
+                            $i++;
+                            continue;
+                        }
+                        if ($ch === '"') return $result;
+                        $result .= $ch;
+                        $i++;
+                    }
+                    return false;
+                }
+                $atLineStart = false;
                 continue;
             }
-            if ($ch === '"') return $result;
-            $result .= $ch;
+
+            $ch = $page[$i];
+            if ($inQuote) {
+                if ($ch === '\\') {
+                    $i += 2;
+                    continue;
+                }
+                if ($ch === '"') {
+                    $inQuote = false;
+                }
+            } elseif ($ch === '"') {
+                $inQuote = true;
+            } elseif ($ch === "\n" || $ch === "\r") {
+                $atLineStart = true;
+            }
+            $i++;
         }
+
         return false;
     }
 }
