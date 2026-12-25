@@ -75,4 +75,36 @@ class ByondTest extends TestCase
         $this->assertFalse(Byond::parse('key = "unterminated', 'key = "'));
         $this->assertFalse(Byond::parse('desc = "trailing\\', 'desc = "'));
     }
+
+    public function testIsValidProfilePageRequiresLineBoundary()
+    {
+        $this->assertTrue(Byond::isValidProfilePage('general'));
+        $this->assertTrue(Byond::isValidProfilePage("general\r\n\tkey = \"Example\""));
+        $this->assertFalse(Byond::isValidProfilePage('general_error'));
+        $this->assertFalse(Byond::isValidProfilePage("generalized\n\tkey = \"Example\""));
+    }
+
+    public function testParsePreventsCrossFieldAndSuffixSpoofing()
+    {
+        $page = implode("\n", [
+            'general',
+            "\tfake_key = \"spoofed\"",
+            "\tdesc = \"line1\n\thome_page = \\\"https://evil.example/\\\"\n\tkey = \\\"Evil\\\"\n\tline2\"",
+            "\tkey = \"Real User\"",
+            "\thome_page = \"https://real.example/\"",
+        ]);
+
+        $this->assertEquals('Real User', Byond::parseKey($page));
+        $this->assertEquals('https://real.example/', Byond::parseHomePage($page));
+        $this->assertFalse(Byond::parseKey("general\n\tdesc = \"key = \\\"Spoofed\\\"\""));
+        $this->assertFalse(Byond::parseKey("general\n\tfake_key = \"Spoofed\""));
+    }
+
+    public function testBlankCkeyIsRejectedWithoutRequest()
+    {
+        $this->assertFalse(Byond::getProfilePage(''));
+        $this->assertFalse(Byond::getProfilePage("   \t\n"));
+        $this->assertFalse(Byond::bansearch_centcom(''));
+        $this->assertFalse(Byond::bansearch_centcom('   '));
+    }
 }
