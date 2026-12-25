@@ -23,7 +23,7 @@ trait ByondTrait
      *
      * @var string
      */
-    const string BASE_URL = 'http://www.byond.com/';
+    const string BASE_URL = 'https://www.byond.com/';
 
     /**
      * The URL for the members section of the BYOND website.
@@ -68,7 +68,11 @@ trait ByondTrait
      */
     public static function convertToByondFromTimestamp(string $iso_timestamp): float
     {
-        return self::convertToByondFromUnix(strtotime($iso_timestamp));
+        $unix = strtotime($iso_timestamp);
+        if ($unix === false) {
+            throw new \InvalidArgumentException("Invalid ISO 8601 timestamp: {$iso_timestamp}");
+        }
+        return self::convertToByondFromUnix($unix);
     }
 
     /**
@@ -114,20 +118,27 @@ trait ByondTrait
      */
     public static function bansearch_centcom(string $ckey, bool $prettyprint = true, string $userAgent = self::DEFAULT_USER_AGENT): string|false
     {
-        $ch = curl_init(self::CENTCOM_URL_BAN_SEARCH . urlencode($ckey));
+        $ch = curl_init(self::CENTCOM_URL_BAN_SEARCH . rawurlencode($ckey));
+        if ($ch === false) return false;
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_HTTPGET => true,
             CURLOPT_USERAGENT => $userAgent,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_MAXREDIRS => 5,
             CURLOPT_TIMEOUT => 5,
             CURLOPT_CONNECTTIMEOUT => 2,
         ]);
         $response = curl_exec($ch);
         if ($response === false) return false;
+        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($status < 200 || $status >= 300) return false;
 
         $json = json_decode($response);
         if (json_last_error() !== JSON_ERROR_NONE) return false;
-        return $prettyprint ? json_encode($json, JSON_PRETTY_PRINT) : $response;
+        if (!$prettyprint) return $response;
+        $encoded = json_encode($json, JSON_PRETTY_PRINT);
+        return $encoded === false ? false : $encoded;
     }
 
     public static function isValidCkey(string $ckey, string $page = '', string $userAgent = self::DEFAULT_USER_AGENT): bool
@@ -156,15 +167,22 @@ trait ByondTrait
      */
     public static function getProfilePage(string $ckey, string $userAgent = self::DEFAULT_USER_AGENT): string|false 
     {
-        $ch = curl_init(self::MEMBERS . urlencode($ckey) . '?format=text');
+        $ch = curl_init(self::MEMBERS . rawurlencode($ckey) . '?format=text');
+        if ($ch === false) return false;
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_HTTPGET => true,
             CURLOPT_USERAGENT => $userAgent,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_MAXREDIRS => 5,
             CURLOPT_TIMEOUT => 5,
             CURLOPT_CONNECTTIMEOUT => 2,
         ]);
-        return curl_exec($ch);
+        $response = curl_exec($ch);
+        if ($response === false) return false;
+        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($status < 200 || $status >= 300) return false;
+        return $response;
     }
 
     /**
@@ -293,10 +311,21 @@ trait ByondTrait
      */
     public static function parse(string $page, string $search_string): string|false
     {
-        $page = preg_replace('/\\\(.)/', '', $page); // Escape characters and the following escaped characters must be removed to prevent issues with parsing.
-        if (($strpos = strpos($page , $search_string)) === false) return false;
+        $strpos = strpos($page, $search_string);
+        if ($strpos === false) return false;
         $strpos += strlen($search_string);
-        $length = strpos($page, '"', $strpos) - $strpos;
-        return substr($page, $strpos, $length);
+        $length = strlen($page);
+        $result = '';
+        for ($i = $strpos; $i < $length; $i++) {
+            $ch = $page[$i];
+            if ($ch === '\\') {
+                if ($i + 1 >= $length) return false;
+                $result .= $page[++$i];
+                continue;
+            }
+            if ($ch === '"') return $result;
+            $result .= $ch;
+        }
+        return false;
     }
 }
